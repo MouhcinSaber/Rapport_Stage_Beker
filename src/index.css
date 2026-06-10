@@ -1,0 +1,108 @@
+/* Beker Laboratoires — Global CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ct: #005F73;
+    --cm: #0A9396;
+    --cd: #003D47;
+    --cl: #E0FBFC;
+    --co: #EE9B00;
+    --cg: #6B7280;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    @apply transition-colors duration-300;
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { @apply bg-gray-100 dark:bg-gray-900; }
+  ::-webkit-scrollbar-thumb { background: #0A9396; border-radius: 3px; }
+}
+
+@layer components {
+  .gradient-text {
+    background: linear-gradient(135deg, #0A9396, #EE9B00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-dark {
+    background: rgba(5, 15, 18, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .teal-glow {
+    box-shadow: 0 0 30px rgba(10, 147, 150, 0.3);
+  }
+
+  .orange-glow {
+    box-shadow: 0 0 30px rgba(238, 155, 0, 0.3);
+  }
+
+  .section-tag {
+    @apply inline-block text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full
+      border border-teal-400/30 bg-teal-400/10 text-teal-400;
+  }
+
+  .section-heading {
+    @apply font-display text-3xl md:text-4xl font-black tracking-tight;
+  }
+
+  .card-base {
+    @apply rounded-2xl border transition-all duration-300;
+  }
+
+  .card-dark {
+    @apply card-base bg-gray-900/60 border-white/5 hover:border-teal-400/40 hover:bg-gray-900/80;
+  }
+
+  .card-light {
+    @apply card-base bg-white border-gray-200 hover:border-teal-400/60 hover:shadow-lg;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Outfit', sans-serif; }
+  .font-mono-alt { font-family: 'Space Grotesk', sans-serif; }
+
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatUp var(--dur, 8s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    opacity: 0;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(0) scale(0); }
+    20% { opacity: 0.7; }
+    80% { opacity: 0.15; }
+    100% { opacity: 0; transform: translateY(-100px) scale(1.2); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(10,147,150,0.15), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+}
